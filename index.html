@@ -191,6 +191,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #reco{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:70;display:none;width:max-content;max-width:min(92vw,460px)}
 #reco.on{display:block}
 #reco .nt{align-items:center;background:#2b2a22;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#langsw{position:fixed;top:12px;right:12px;z-index:8;display:flex;gap:2px;padding:3px;background:rgba(33,47,61,.92);border:1px solid var(--ln);border-radius:12px}
+#langsw button{padding:5px 12px;font:500 13px Fredoka,system-ui,sans-serif;background:transparent;color:var(--mu);box-shadow:none;border-radius:9px}
+#langsw button.on{background:var(--ac);color:#241a00}
+body.ingame #langsw{display:none}
 #win{display:none;position:absolute;inset:0;background:rgba(10,16,22,.8);align-items:center;justify-content:center;text-align:center}
 #win.on{display:flex}
 #win h1{color:var(--ok);font-size:52px}
@@ -198,42 +202,43 @@ button:disabled{opacity:.4;cursor:not-allowed}
 </head>
 <body>
 <div id="deco"></div>
+<div id="langsw" role="group" aria-label="Language"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
 
 <section id="home" class="screen on">
   <div class="wrap"><div class="card">
     <div class="logo" role="img" aria-label="PAZIL"></div><h1 class="sr">PAZIL</h1>
-    <p class="tag">Arkadaşlarınla aynı pazıl'ı aynı anda çöz.</p>
-    <label class="lbl" for="name">Adın</label>
-    <div class="fld"><input id="name" maxlength="16" placeholder="Oyuncu adı" autocomplete="off"><button id="dice" type="button" title="Rastgele isim" aria-label="Rastgele isim"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg></button></div>
-    <div class="pb"><button id="mk" class="pbtn">Lobi Aç <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.236 3.236c-.464.18-.894.527-.967 1.02Z"/></svg></button></div>
+    <p class="tag" data-i="tag">Arkadaşlarınla aynı pazıl'ı aynı anda çöz.</p>
+    <label class="lbl" for="name" data-i="name_lbl">Adın</label>
+    <div class="fld"><input id="name" maxlength="16" placeholder="Oyuncu adı" data-ip="name_ph" autocomplete="off"><button id="dice" type="button" title="Rastgele isim" aria-label="Rastgele isim" data-it="dice_t"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg></button></div>
+    <div class="pb"><button id="mk" class="pbtn"><span data-i="mk">Lobi Aç</span> <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.236 3.236c-.464.18-.894.527-.967 1.02Z"/></svg></button></div>
     <div class="dv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
-    <label class="lbl" for="jc">Bir Lobiye Katıl</label>
-    <div class="row"><input id="jc" maxlength="5" placeholder="LOBİ KODU" autocomplete="off" style="text-transform:uppercase"><button id="jn" class="alt">Katıl <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div>
+    <label class="lbl" for="jc" data-i="join_lbl">Bir Lobiye Katıl</label>
+    <div class="row"><input id="jc" maxlength="5" placeholder="LOBİ KODU" data-ip="jc_ph" autocomplete="off" style="text-transform:uppercase"><button id="jn" class="alt"><span data-i="jn">Katıl</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div>
     <div id="err" role="status" aria-live="polite"></div>
-    <p style="text-align:center;margin:12px 0 0"><a href="#" id="nettest" style="color:var(--mu);font-size:14px">Bağlantı sorunu mu var? Testi çalıştır</a></p>
+    <p style="text-align:center;margin:12px 0 0"><a href="#" id="nettest" data-i="nettest" style="color:var(--mu);font-size:14px">Bağlantı sorunu mu var? Testi çalıştır</a></p>
   </div></div>
 </section>
 
 <section id="lobby" class="screen">
   <div class="wrap"><div class="card">
-    <p>Lobi kodu</p>
+    <p data-i="lobby_code">Lobi kodu</p>
     <div id="code"></div>
-    <div class="row"><button id="cp" class="alt">Davet linkini kopyala</button></div>
-    <h2>Oyuncular</h2>
+    <div class="row"><button id="cp" class="alt" data-i="cp">Davet linkini kopyala</button></div>
+    <h2 data-i="players">Oyuncular</h2>
     <div id="plist"></div>
     <div id="hostbox" style="display:none">
-      <h2>Puzzle görseli</h2>
+      <h2 data-i="img_h">Puzzle görseli</h2>
       <label id="drop" for="file" tabindex="0"><span class="di"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5"/><path d="M7.5 9.5L12 5l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><span class="dt"><b id="dtt">Görsel seç</b><small id="dts">ya da buraya sürükle bırak</small></span></label>
       <input type="file" id="file" accept="image/*" hidden>
       <img id="prev" alt="">
-      <h2>Parça sayısı</h2>
-      <div class="pcs"><div id="pcw"><output id="cbub">300</output><input type="range" id="cnt" min="0" max="1000" value="400" aria-label="Parça sayısı"><div class="pcsl"><span>12</span><span>3000</span></div></div><input type="number" id="cnum" min="12" max="3000" inputmode="numeric" aria-label="Parça sayısı"></div>
+      <h2 data-i="cnt_h">Parça sayısı</h2>
+      <div class="pcs"><div id="pcw"><output id="cbub">300</output><input type="range" id="cnt" min="0" max="1000" value="400" aria-label="Parça sayısı" data-ia="cnt_h"><div class="pcsl"><span>12</span><span>3000</span></div></div><input type="number" id="cnum" min="12" max="3000" inputmode="numeric" aria-label="Parça sayısı" data-ia="cnt_h"></div>
       <div id="info"></div>
-      <label class="sw"><input type="checkbox" id="gridopt" checked><span class="trk"></span><span>Kılavuz çizgileri (ızgara)</span></label>
-      <div class="row"><button id="go" disabled>Başlat</button></div>
+      <label class="sw"><input type="checkbox" id="gridopt" checked><span class="trk"></span><span data-i="grid_opt">Kılavuz çizgileri (ızgara)</span></label>
+      <div class="row"><button id="go" disabled data-i="go">Başlat</button></div>
     </div>
-    <p id="wait">Lobi lideri görseli seçiyor…</p>
-    <div class="row"><button id="leave" class="alt">Lobiden ayrıl</button></div>
+    <p id="wait" data-i="wait">Lobi lideri görseli seçiyor…</p>
+    <div class="row"><button id="leave" class="alt" data-i="leave">Lobiden ayrıl</button></div>
   </div></div>
 </section>
 
@@ -242,29 +247,30 @@ button:disabled{opacity:.4;cursor:not-allowed}
   <div id="hud">
     <span id="hlogo" style="line-height:0;margin-right:6px"></span><span class="chip" id="hcode" style="--c:#ffc857"></span>
     <span class="sp"></span>
-    <button id="orgbtn" class="alt" title="Orijinal görsel" aria-label="Orijinal görseli göster" style="padding:6px 10px;line-height:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
+    <button id="orgbtn" class="alt" title="Orijinal görsel" aria-label="Orijinal görseli göster" data-it="orig_a" style="padding:6px 10px;line-height:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
     <span id="prog"></span>
-    <button id="bgbtn" class="alt hb" title="Arka planı değiştir" aria-label="Arka planı değiştir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".6" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".6" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></button>
-    <button id="inv" class="alt hb" title="Davet linkini kopyala" aria-label="Davet linkini kopyala"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
-    <button id="kick" class="alt hb" title="Oyuncuları yönet" aria-label="Oyuncuları yönet" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 8l5 5"/><path d="M22 8l-5 5"/></svg></button>
-    <button id="shuf" class="alt hb" title="Yerine konmamış parçaları karıştır" aria-label="Yerine konmamış parçaları karıştır" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button>
-    <button id="again" class="alt" style="display:none">Yeni puzzle</button>
-    <button id="leaveg" class="alt hb" title="Lobiden ayrıl" aria-label="Lobiden ayrıl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+    <button id="langg" class="alt hb" title="Dil / Language" aria-label="Dil / Language" style="font-family:Fredoka,system-ui,sans-serif;line-height:1.3"></button>
+    <button id="bgbtn" class="alt hb" title="Arka planı değiştir" aria-label="Arka planı değiştir" data-it="bg_t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".6" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".6" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></button>
+    <button id="inv" class="alt hb" title="Davet linkini kopyala" aria-label="Davet linkini kopyala" data-it="cp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+    <button id="kick" class="alt hb" title="Oyuncuları yönet" aria-label="Oyuncuları yönet" data-it="kick_t" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 8l5 5"/><path d="M22 8l-5 5"/></svg></button>
+    <button id="shuf" class="alt hb" title="Yerine konmamış parçaları karıştır" aria-label="Yerine konmamış parçaları karıştır" data-it="shuf_t" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button>
+    <button id="again" class="alt" style="display:none" data-i="again">Yeni puzzle</button>
+    <button id="leaveg" class="alt hb" title="Lobiden ayrıl" aria-label="Lobiden ayrıl" data-it="leave"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
   </div>
-  <button id="chbtn" title="Sohbet" aria-label="Sohbeti aç"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="chb"></span></button>
-  <div id="chat"><div id="chh"><span>Sohbet</span><button id="chx" aria-label="Sohbeti kapat">×</button></div><div id="msgs"></div><input id="cin" maxlength="200" placeholder="Mesaj yaz, Enter ile gönder" autocomplete="off"></div>
+  <button id="chbtn" title="Sohbet" aria-label="Sohbet" data-it="chat_t"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="chb"></span></button>
+  <div id="chat"><div id="chh"><span data-i="chat_t">Sohbet</span><button id="chx" aria-label="Sohbeti kapat" data-it="chat_close">×</button></div><div id="msgs"></div><input id="cin" maxlength="200" placeholder="Mesaj yaz, Enter ile gönder" data-ip="cin_ph" autocomplete="off"></div>
   <div id="orig"><img id="origimg" alt="Orijinal görsel"></div>
-  <div id="bgp"><div class="bgh">Arka plan</div><div id="sw"></div>
-    <div class="r2"><label class="cl">Renk <input type="color" id="bgc" value="#16202a"></label></div>
+  <div id="bgp"><div class="bgh" data-i="bg_h">Arka plan</div><div id="sw"></div>
+    <div class="r2"><label class="cl"><span data-i="color">Renk</span> <input type="color" id="bgc" value="#16202a"></label></div>
   </div>
-  <div id="lb"><div id="lbhd"><span>Sıralama</span><b id="lbt"></b></div><div id="lbl"></div></div>
+  <div id="lb"><div id="lbhd"><span data-i="lb_h">Sıralama</span><b id="lbt"></b></div><div id="lbl"></div></div>
   <div id="zoom"><button id="zi">+</button><button id="zo">−</button><button id="zf">⌂</button></div>
-  <div id="win"><div><h1>Puzzle tamamlandı!</h1><p id="wt"></p><div id="wr"></div><div class="row"><button id="wview" class="alt">Tahtaya bak</button><button id="wnew">Yeni puzzle</button></div><p id="wwait">Lider yeni puzzle başlatınca lobiye döneceksin.</p></div></div>
+  <div id="win"><div><h1 data-i="win_h">Puzzle tamamlandı!</h1><p id="wt"></p><div id="wr"></div><div class="row"><button id="wview" class="alt" data-i="wview">Tahtaya bak</button><button id="wnew" data-i="again">Yeni puzzle</button></div><p id="wwait" data-i="wwait">Lider yeni puzzle başlatınca lobiye döneceksin.</p></div></div>
 </section>
 
 <div id="kmodal" role="dialog" aria-modal="true" aria-labelledby="kt"><div class="wrap"><div class="card">
-  <div id="kt">Oyuncuları yönet</div><div id="kl"></div>
-  <div class="row"><button id="kclose" class="alt">Kapat</button></div>
+  <div id="kt" data-i="kick_t">Oyuncuları yönet</div><div id="kl"></div>
+  <div class="row"><button id="kclose" class="alt" data-i="kclose">Kapat</button></div>
 </div></div></div>
 
 <div id="reco" role="status"></div>
@@ -276,6 +282,27 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <script>
 const $=s=>document.querySelector(s);
+/* ---------- language (TR / EN) ---------- */
+const L={tr:{"tag": "Arkadaşlarınla aynı pazıl'ı aynı anda çöz.", "name_lbl": "Adın", "name_ph": "Oyuncu adı", "dice_t": "Rastgele isim", "mk": "Lobi Aç", "join_lbl": "Bir Lobiye Katıl", "jc_ph": "LOBİ KODU", "jn": "Katıl", "nettest": "Bağlantı sorunu mu var? Testi çalıştır", "lobby_code": "Lobi kodu", "cp": "Davet linkini kopyala", "players": "Oyuncular", "img_h": "Puzzle görseli", "drop_t": "Görsel seç", "drop_s": "ya da buraya sürükle bırak", "cnt_h": "Parça sayısı", "grid_opt": "Kılavuz çizgileri (ızgara)", "go": "Başlat", "wait": "Lobi lideri görseli seçiyor…", "leave": "Lobiden ayrıl", "orig_t": "Orijinal görsel", "orig_a": "Orijinal görseli göster", "bg_t": "Arka planı değiştir", "kick_t": "Oyuncuları yönet", "shuf_t": "Yerine konmamış parçaları karıştır", "again": "Yeni puzzle", "chat_t": "Sohbet", "chat_close": "Sohbeti kapat", "cin_ph": "Mesaj yaz, Enter ile gönder", "bg_h": "Arka plan", "color": "Renk", "lb_h": "Sıralama", "win_h": "Puzzle tamamlandı!", "wview": "Tahtaya bak", "wwait": "Lider yeni puzzle başlatınca lobiye döneceksin.", "kclose": "Kapat", "ok": "Tamam", "cancel": "Vazgeç", "lang_t": "Dil", "e_noroom": "Lobi bulunamadı. Kodu kontrol et.", "e_net": "Bağlantı sunucusuna ulaşılamadı. İnternetini, VPN ve güvenlik duvarını kontrol et.", "e_webrtc": "Tarayıcı bağlantıyı engelledi (WebRTC). VPN ve gizlilik eklentilerini kapatıp dene.", "e_gen": "Bağlantı hatası: {t}", "t_run": "Test ediliyor… (yaklaşık 8 saniye)", "t_nowebrtc": "Tarayıcın WebRTC kullanamıyor. Gizlilik eklentisini/ayarını kapat ya da başka bir tarayıcı dene.", "t_nosig": "Bağlantı sunucusuna (PeerJS) ulaşılamıyor. İnternet sağlayıcın, DNS ayarın ya da VPN engelliyor olabilir.", "t_blocked": "Ağın doğrudan bağlantıyı engelliyor (UDP kapalı olabilir). VPN'i kapat, mobil veriye ya da başka bir ağa geçip tekrar dene.", "t_ok": "Sunucu: erişilebilir", "jc_missing": "Lobi kodunu yaz.", "connecting": "Bağlanılıyor…", "reco_reopen": "Lobi yeniden açılıyor…", "code_in_use": "Lobi kodu şu an kullanımda. Yeni bir lobi açabilirsin.", "closed_t": "Lobi kapandı", "closed_x": "Lobiye tekrar bağlanılamadı.", "home_btn": "Ana ekrana dön", "reco_lost": "Bağlantı koptu, yeniden bağlanılıyor…", "join_fail": "Lobiye bağlanılamadı. Kodu kontrol et. Hâlâ olmuyorsa ağın (VPN, mobil veri, güvenlik duvarı) bağlantıyı engelliyor olabilir. Aşağıdaki testi çalıştır.", "player": "Oyuncu", "kicked_t": "Lobiden çıkarıldın", "kicked_x": "Lobi lideri seni oyundan çıkardı.", "copied": "Kopyalandı", "not_image": "Bu dosya bir görsel değil, başka bir tane seç", "drop_change": "Değiştirmek için tıkla ya da yeni görseli sürükle", "q0": "Harika", "q1": "Çok iyi", "q2": "İyi", "q3": "Orta", "q4": "Kötü", "q5": "Çok kötü", "info_pre": "Parça sayısı: {n}", "info_q": "Puzzle <b>{n}</b> parça olacak ({c} × {r}), kalite: {q} <span style=\"font-size:13px;opacity:.85\">(parça başına ~{px} piksel)</span>", "gone": "Ayrılan oyuncu", "kick_none": "Lobide başka oyuncu yok.", "kick_btn": "At", "kick_q": "{name} atılsın mı?", "kick_x": "Oyuncu lobiden çıkarılacak. Kodu bilen tekrar katılabilir.", "win_time": "{n} parça · {m} dk {s} sn", "code_show": "Lobi kodunu göster", "code_hide": "Lobi kodunu gizle", "shuf_q": "Boştaki parçalar karıştırılsın mı?", "shuf_x": "Yerine konmamış parçalar yeniden dağılacak. Yerine oturmuş parçalar olduğu yerde kalacak.", "shuf_ok": "Karıştır", "bg_gece": "Gece", "bg_siyah": "Siyah", "bg_kece": "Yeşil keçe", "bg_bordo": "Bordo", "bg_gun": "Gün batımı", "bg_ahsap": "Ahşap", "bg_gri": "Gri", "bg_acik": "Açık", "prog": "En büyük parça: {big} / {total}", "leave_q": "Lobiden ayrılmak istiyor musun?", "leave_host": "Lobi kapanacak ve oyun bitecek.", "leave_client": "Sonradan lobi koduyla tekrar katılabilirsin.", "leave_ok": "Ayrıl", "reco_host": "Lobi geri yükleniyor…", "reco_client": "Lobiye yeniden bağlanılıyor…"},en:{"tag": "Solve the same puzzle with your friends, at the same time.", "name_lbl": "Your name", "name_ph": "Player name", "dice_t": "Random name", "mk": "Create Lobby", "join_lbl": "Join a Lobby", "jc_ph": "LOBBY CODE", "jn": "Join", "nettest": "Connection trouble? Run the test", "lobby_code": "Lobby code", "cp": "Copy invite link", "players": "Players", "img_h": "Puzzle image", "drop_t": "Choose an image", "drop_s": "or drag and drop it here", "cnt_h": "Piece count", "grid_opt": "Guide lines (grid)", "go": "Start", "wait": "The host is choosing an image…", "leave": "Leave lobby", "orig_t": "Original image", "orig_a": "Show original image", "bg_t": "Change background", "kick_t": "Manage players", "shuf_t": "Shuffle loose pieces", "again": "New puzzle", "chat_t": "Chat", "chat_close": "Close chat", "cin_ph": "Type a message, press Enter to send", "bg_h": "Background", "color": "Color", "lb_h": "Leaderboard", "win_h": "Puzzle complete!", "wview": "View board", "wwait": "You'll return to the lobby when the host starts a new puzzle.", "kclose": "Close", "ok": "OK", "cancel": "Cancel", "lang_t": "Language", "e_noroom": "Lobby not found. Check the code.", "e_net": "Could not reach the connection server. Check your internet, VPN and firewall.", "e_webrtc": "Your browser blocked the connection (WebRTC). Turn off VPNs and privacy extensions and try again.", "e_gen": "Connection error: {t}", "t_run": "Testing… (about 8 seconds)", "t_nowebrtc": "Your browser can't use WebRTC. Turn off the privacy extension/setting or try another browser.", "t_nosig": "Cannot reach the connection server (PeerJS). Your ISP, DNS settings or a VPN may be blocking it.", "t_blocked": "Your network is blocking direct connections (UDP may be closed). Turn off your VPN, or switch to mobile data or another network and try again.", "t_ok": "Server: reachable", "jc_missing": "Enter a lobby code.", "connecting": "Connecting…", "reco_reopen": "Reopening the lobby…", "code_in_use": "This lobby code is in use right now. You can create a new lobby.", "closed_t": "Lobby closed", "closed_x": "Couldn't reconnect to the lobby.", "home_btn": "Back to home", "reco_lost": "Connection lost, reconnecting…", "join_fail": "Couldn't connect to the lobby. Check the code. If it still fails, your network (VPN, mobile data, firewall) may be blocking the connection. Run the test below.", "player": "Player", "kicked_t": "You were removed from the lobby", "kicked_x": "The host removed you from the game.", "copied": "Copied", "not_image": "That file isn't an image, pick another one", "drop_change": "Click to change, or drag a new image here", "q0": "Excellent", "q1": "Very good", "q2": "Good", "q3": "Fair", "q4": "Poor", "q5": "Very poor", "info_pre": "Pieces: {n}", "info_q": "The puzzle will have <b>{n}</b> pieces ({c} × {r}), quality: {q} <span style=\"font-size:13px;opacity:.85\">(~{px} px per piece)</span>", "gone": "Player left", "kick_none": "There are no other players in the lobby.", "kick_btn": "Kick", "kick_q": "Kick {name}?", "kick_x": "The player will be removed from the lobby. Anyone with the code can rejoin.", "win_time": "{n} pieces · {m} min {s} sec", "code_show": "Show lobby code", "code_hide": "Hide lobby code", "shuf_q": "Shuffle the loose pieces?", "shuf_x": "Pieces that aren't placed yet will be scattered again. Placed pieces stay where they are.", "shuf_ok": "Shuffle", "bg_gece": "Night", "bg_siyah": "Black", "bg_kece": "Green felt", "bg_bordo": "Burgundy", "bg_gun": "Sunset", "bg_ahsap": "Wood", "bg_gri": "Gray", "bg_acik": "Light", "prog": "Largest group: {big} / {total}", "leave_q": "Leave the lobby?", "leave_host": "The lobby will close and the game will end.", "leave_client": "You can rejoin later with the lobby code.", "leave_ok": "Leave", "reco_host": "Restoring the lobby…", "reco_client": "Reconnecting to the lobby…"}};
+let lang='tr';
+try{lang=localStorage.getItem('pz-lang')||((navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en')}catch(e){}
+if(!L[lang])lang='tr';
+function t(k,p){let v=(L[lang]&&L[lang][k])||L.tr[k]||k;if(p)for(const x in p)v=v.split('{'+x+'}').join(p[x]);return v}
+function setLang(l){lang=l;try{localStorage.setItem('pz-lang',l)}catch(e){}applyLang()}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
+  document.querySelectorAll('[data-it]').forEach(e=>{const v=t(e.dataset.it);e.title=v;e.setAttribute('aria-label',v)});
+  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
+  document.querySelectorAll('#langsw button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  $('#langg').textContent=lang.toUpperCase();$('#origimg').alt=t('orig_t');
+  if($('#drop').classList.contains('has'))$('#dts').textContent=t('drop_change');
+  else{$('#dtt').textContent=t('drop_t');$('#dts').textContent=t('drop_s')}
+  document.querySelectorAll('#sw button').forEach(b=>{const n=t('bg_'+b.dataset.id);b.title=n;b.setAttribute('aria-label',n)});
+  try{renderCode();upInfo();lbT=0;if($('#kmodal').classList.contains('on'))renderKick();if($('#win').classList.contains('on'))checkWin()}catch(e){}
+}
+
 const COLORS=['#ff6b6b','#4dd4ac','#ffc857','#6ea8fe','#d58cff','#ff9f5a','#7bdff2','#b8e986','#ff8fb1','#c4b5fd'];
 const PMIN=12,PMAX=3000;
 let pieceN=300;
@@ -289,19 +316,19 @@ let img,N,cols,rows,W,H,cw,ch,m,pad,P=[],G={},order=[],holders={},cursors={},rea
 let cam={x:0,y:0,s:1},drag=null,pan=null,lastCur=0,lastMove=0,dpr=1;
 const cv=$('#cv'),ctx=cv.getContext('2d');
 
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));document.body.classList.toggle('ingame',id==='game')}
 const NI={
   ok:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>',
   bad:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><circle cx="12" cy="16.2" r=".7" fill="currentColor"/></svg>',
   info:'<span class="spin"></span>'
 };
-function err(t,k){
+function err(msg,k){
   const box=$('#err');box.textContent='';
-  if(!t)return;
+  if(!msg)return;
   const kind=k===true?'ok':(k==='info'?'info':'bad');
   const d=document.createElement('div');d.className='nt nt-'+kind;
   const i=document.createElement('span');i.className='ni';i.innerHTML=NI[kind];
-  const x=document.createElement('span');x.textContent=t;
+  const x=document.createElement('span');x.textContent=msg;
   d.append(i,x);box.appendChild(d);
 }
 /* WebRTC: several STUN servers plus TURN relays as fallback for strict networks.
@@ -311,15 +338,15 @@ const ICE={iceServers:[
   {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}
 ]};
 function friendly(e){
-  const t=e&&e.type;
-  if(t==='peer-unavailable')return 'Lobi bulunamadı. Kodu kontrol et.';
-  if(['network','server-error','socket-error','socket-closed'].includes(t))return 'Bağlantı sunucusuna ulaşılamadı. İnternetini, VPN ve güvenlik duvarını kontrol et.';
-  if(t==='webrtc')return 'Tarayıcı bağlantıyı engelledi (WebRTC). VPN ve gizlilik eklentilerini kapatıp dene.';
-  return 'Bağlantı hatası: '+t;
+  const ty=e&&e.type;
+  if(ty==='peer-unavailable')return t('e_noroom');
+  if(['network','server-error','socket-error','socket-closed'].includes(ty))return t('e_net');
+  if(ty==='webrtc')return t('e_webrtc');
+  return t('e_gen',{t:ty});
 }
 async function netTest(){
-  err('Test ediliyor… (yaklaşık 8 saniye)','info');
-  if(!window.RTCPeerConnection){err('Tarayıcın WebRTC kullanamıyor. Gizlilik eklentisini/ayarını kapat ya da başka bir tarayıcı dene.');return}
+  err(t('t_run'),'info');
+  if(!window.RTCPeerConnection){err(t('t_nowebrtc'));return}
   let sig=true;
   try{const c=new AbortController();setTimeout(()=>c.abort(),5000);await fetch('https://0.peerjs.com/peerjs/id',{signal:c.signal,cache:'no-store'})}catch(e){sig=false}
   const types=new Set();
@@ -330,9 +357,9 @@ async function netTest(){
     await new Promise(r=>setTimeout(r,6000));pc.close();
   }catch(e){}
   const srf=types.has('srflx'),rel=types.has('relay');
-  if(!sig)err('Bağlantı sunucusuna (PeerJS) ulaşılamıyor. İnternet sağlayıcın, DNS ayarın ya da VPN engelliyor olabilir.');
-  else if(!srf&&!rel)err('Ağın doğrudan bağlantıyı engelliyor (UDP kapalı olabilir). VPN\'i kapat, mobil veriye ya da başka bir ağa geçip tekrar dene.');
-  else err('Sunucu: erişilebilir',true);
+  if(!sig)err(t('t_nosig'));
+  else if(!srf&&!rel)err(t('t_blocked'));
+  else err(t('t_ok'),true);
 }
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function chip(p){const s=document.createElement('span');s.className='chip';s.style.setProperty('--c',p.color);s.textContent=p.name;return s}
@@ -342,8 +369,8 @@ function grid(w,h,n){const c=Math.sqrt(w*h/n);return[Math.max(2,Math.round(w/c))
 function ask(o){
   return new Promise(res=>{
     $('#mt').textContent=o.title;$('#mp').textContent=o.text;
-    $('#mok').textContent=o.ok||'Tamam';
-    const no=$('#mno');no.textContent=o.cancel||'Vazgeç';no.style.display=o.cancel===false?'none':'';
+    $('#mok').textContent=o.ok||t('ok');
+    const no=$('#mno');no.textContent=o.cancel||t('cancel');no.style.display=o.cancel===false?'none':'';
     const m=$('#modal');m.classList.add('on');
     const kd=e=>{if(e.key==='Escape'&&o.cancel!==false)done(false);else if(e.key==='Enter')done(true)};
     const done=v=>{m.classList.remove('on');$('#mok').onclick=null;no.onclick=null;document.removeEventListener('keydown',kd);res(v)};
@@ -356,10 +383,10 @@ function ask(o){
 try{$('#name').value=localStorage.getItem('pz-name')||''}catch(e){}
 const qs=new URLSearchParams(location.search).get('oda');
 if(qs)$('#jc').value=qs.toUpperCase();
-function getName(){const n=$('#name').value.trim()||'Oyuncu'+Math.floor(Math.random()*90+10);try{localStorage.setItem('pz-name',n)}catch(e){}return n.slice(0,16)}
+function getName(){const n=$('#name').value.trim()||t('player')+Math.floor(Math.random()*90+10);try{localStorage.setItem('pz-name',n)}catch(e){}return n.slice(0,16)}
 $('#nettest').onclick=e=>{e.preventDefault();netTest()};
 $('#mk').onclick=()=>{me.name=getName();err('');hostRoom()};
-$('#jn').onclick=()=>{const c=$('#jc').value.trim().toUpperCase();if(!c){err('Lobi kodunu yaz.');return}me.name=getName();err('Bağlanılıyor…','info');joinRoom(c)};
+$('#jn').onclick=()=>{const c=$('#jc').value.trim().toUpperCase();if(!c){err(t('jc_missing'));return}me.name=getName();err(t('connecting'),'info');joinRoom(c)};
 
 /* ---------- network ---------- */
 function rndCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
@@ -380,12 +407,12 @@ function saveHostNow(){
 let saveT;function saveHost(){if(!isHost)return;clearTimeout(saveT);saveT=setTimeout(saveHostNow,1200)}
 addEventListener('pagehide',saveHostNow);
 
-function showReco(t){
+function showReco(msg){
   const box=$('#reco');box.textContent='';
   const d=document.createElement('div');d.className='nt nt-info';
   const i=document.createElement('span');i.className='ni';i.innerHTML='<span class="spin"></span>';
-  const x=document.createElement('span');x.textContent=t;
-  const b=document.createElement('button');b.className='alt';b.textContent='Vazgeç';b.style.cssText='padding:3px 12px;font-size:13px;margin-left:8px;flex:none;box-shadow:none';
+  const x=document.createElement('span');x.textContent=msg;
+  const b=document.createElement('button');b.className='alt';b.textContent=t('cancel');b.style.cssText='padding:3px 12px;font-size:13px;margin-left:8px;flex:none;box-shadow:none';
   b.onclick=()=>{leaving=true;clearSess();location.reload()};
   d.append(i,x,b);box.appendChild(d);box.classList.add('on');
 }
@@ -412,8 +439,8 @@ function hostRoom(resume){
   peer.on('error',e=>{
     if(e.type==='unavailable-id'){
       try{peer.destroy()}catch(_){}
-      if(resume&&hostTries<10){hostTries++;showReco('Lobi yeniden açılıyor…');setTimeout(()=>hostRoom(resume),2000);return}
-      if(resume){hideReco();clearSess();err('Lobi kodu şu an kullanımda. Yeni bir lobi açabilirsin.');return}
+      if(resume&&hostTries<10){hostTries++;showReco(t('reco_reopen'));setTimeout(()=>hostRoom(resume),2000);return}
+      if(resume){hideReco();clearSess();err(t('code_in_use'));return}
       hostRoom();return;
     }
     err(friendly(e));
@@ -422,8 +449,8 @@ function hostRoom(resume){
 function retryJoin(){
   if(kicked||leaving)return;
   joinTries++;
-  if(joinTries>40){hideReco();clearSess();ask({title:'Lobi kapandı',text:'Lobiye tekrar bağlanılamadı.',ok:'Ana ekrana dön',cancel:false}).then(()=>location.reload());return}
-  showReco('Bağlantı koptu, yeniden bağlanılıyor…');
+  if(joinTries>40){hideReco();clearSess();ask({title:t('closed_t'),text:t('closed_x'),ok:t('home_btn'),cancel:false}).then(()=>location.reload());return}
+  showReco(t('reco_lost'));
   setTimeout(()=>joinRoom(code,true),2500);
 }
 function joinRoom(c,resume,usePid=true){
@@ -431,7 +458,7 @@ function joinRoom(c,resume,usePid=true){
   const stable=usePid?pid():null;
   peer=stable?new Peer(stable,{config:ICE}):new Peer(undefined,{config:ICE});
   peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
-  const to=setTimeout(()=>{if(resume||joinTries>0)retryJoin();else err('Lobiye bağlanılamadı. Kodu kontrol et. Hâlâ olmuyorsa ağın (VPN, mobil veri, güvenlik duvarı) bağlantıyı engelliyor olabilir. Aşağıdaki testi çalıştır.')},resume?10000:20000);
+  const to=setTimeout(()=>{if(resume||joinTries>0)retryJoin();else err(t('join_fail'))},resume?10000:20000);
   peer.on('open',id=>{
     me.id=id;hostConn=peer.connect('pzl-'+c,{reliable:true});
     hostConn.on('open',()=>{
@@ -455,7 +482,7 @@ function onConn(conn){
     if(!conns.includes(conn))return;
     if(msg.t==='hello'){
       colorOf[conn.peer]=colorOf[conn.peer]||COLORS[nextColor++%COLORS.length];
-      players[conn.peer]={name:String(msg.name||'Oyuncu').slice(0,16),color:colorOf[conn.peer]};
+      players[conn.peer]={name:String(msg.name||t('player')).slice(0,16),color:colorOf[conn.peer]};
       bcast({t:'players',p:players});
       if(lastStart){if(ready)conn.send({...lastStart,state:snapshot(),own:ownSnap()});else pendingHello.push(conn)}
       return;
@@ -488,7 +515,7 @@ let kicked=false;
 function recv(msg){
   if(msg.t==='kicked'){
     kicked=true;clearSess();
-    ask({title:'Lobiden çıkarıldın',text:'Lobi lideri seni oyundan çıkardı.',ok:'Ana ekrana dön',cancel:false}).then(()=>location.reload());
+    ask({title:t('kicked_t'),text:t('kicked_x'),ok:t('home_btn'),cancel:false}).then(()=>location.reload());
     return;
   }
   if(msg.t==='players'){players=msg.p;renderPlayers();return}
@@ -522,17 +549,17 @@ function renderPlayers(){
   for(const id in players)known[id]=players[id];
   const box=$('#plist');box.textContent='';Object.values(players).forEach(p=>box.appendChild(chip(p)));
 }
-$('#cp').onclick=()=>{const l=location.origin+location.pathname+'?oda='+code;navigator.clipboard&&navigator.clipboard.writeText(l);$('#cp').textContent='Kopyalandı'; setTimeout(()=>$('#cp').textContent='Davet linkini kopyala',1500)};
+$('#cp').onclick=()=>{const l=location.origin+location.pathname+'?oda='+code;navigator.clipboard&&navigator.clipboard.writeText(l);$('#cp').textContent=t('copied'); setTimeout(()=>$('#cp').textContent=t('cp'),1500)};
 function loadFile(f){
   if(!f)return;
-  if(!/^image\//.test(f.type)){$('#dts').textContent='Bu dosya bir görsel değil, başka bir tane seç';return}
+  if(!/^image\//.test(f.type)){$('#dts').textContent=t('not_image');return}
   const im=new Image();im.onload=()=>{
     const k=Math.min(1,3200/Math.max(im.width,im.height));
     const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     pendingImg=c.toDataURL('image/jpeg',.85);pendingDims=[c.width,c.height];
     $('#prev').src=pendingImg;$('#prev').style.display='block';$('#go').disabled=false;upInfo();
-    $('#dtt').textContent=f.name;$('#dts').textContent='Değiştirmek için tıkla ya da yeni görseli sürükle';$('#drop').classList.add('has');
+    $('#dtt').textContent=f.name;$('#dts').textContent=t('drop_change');$('#drop').classList.add('has');
   };
   im.src=URL.createObjectURL(f);
 }
@@ -542,7 +569,7 @@ dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefa
 ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
 dz.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
-const QT=[[160,'Harika','#4dd4ac'],[110,'Çok iyi','#8fe06a'],[75,'İyi','#d6e060'],[50,'Orta','#ffc857'],[35,'Kötü','#ff9f5a'],[0,'Çok kötü','#ff6b6b']];
+const QT=[[160,'q0','#4dd4ac'],[110,'q1','#8fe06a'],[75,'q2','#d6e060'],[50,'q3','#ffc857'],[35,'q4','#ff9f5a'],[0,'q5','#ff6b6b']];
 function quality(w,h,n){const[c,r]=grid(w,h,n);const px=Math.sqrt(w*h/(c*r));return{c,r,px,q:QT.find(t=>px>=t[0])}}
 const NI2={...NI,warn:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/></svg>'};
 function infoBox(kind,html){
@@ -555,12 +582,12 @@ function infoBox(kind,html){
 function upInfo(){
   if(!pendingDims){
     $('#pcw').style.removeProperty('--qg');
-    const b=$('#info');b.textContent='';const p=document.createElement('p');p.style.margin='10px 0 0';p.textContent='Parça sayısı: '+pieceN;b.appendChild(p);return;
+    const b=$('#info');b.textContent='';const p=document.createElement('p');p.style.margin='10px 0 0';p.textContent=t('info_pre',{n:pieceN});b.appendChild(p);return;
   }
   const[w,h]=pendingDims,k=quality(w,h,pieceN),ti=QT.indexOf(k.q);
   const st=[];for(let i=0;i<=50;i++)st.push(`${quality(w,h,toN(i*20)).q[2]} calc(17px + (100% - 34px) * ${(i/50).toFixed(2)})`);
   $('#pcw').style.setProperty('--qg',`linear-gradient(90deg,${st.join(',')})`);
-  infoBox(ti<=1?'ok':ti<=3?'warn':'bad',`Puzzle <b>${k.c*k.r}</b> parça olacak (${k.c} × ${k.r}), kalite: <b style="color:${k.q[2]}">${k.q[1]}</b> <span style="font-size:13px;opacity:.85">(parça başına ~${Math.round(k.px)} piksel)</span>`);
+  infoBox(ti<=1?'ok':ti<=3?'warn':'bad',t('info_q',{n:k.c*k.r,c:k.c,r:k.r,q:`<b style="color:${k.q[2]}">${t(k.q[1])}</b>`,px:Math.round(k.px)}));
 }
 function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 function setSlider(b){$('#pcw').style.setProperty('--pf',(+$('#cnt').value/1000).toFixed(4));$('#cbub').textContent=pieceN;if(b)bump($('#cnum'))}
@@ -682,7 +709,7 @@ function computeRows(){
   const cnt={};let tot=0;
   for(const p of P)if(p.o!==undefined){cnt[p.o]=(cnt[p.o]||0)+1;tot++}
   const ids=new Set(Object.keys(players));for(const k in cnt)ids.add(k);
-  const rows=[...ids].map(id=>({id,n:cnt[id]||0,pl:players[id]||known[id]||{name:'Ayrılan oyuncu',color:'#888'},here:!!players[id]}))
+  const rows=[...ids].map(id=>({id,n:cnt[id]||0,pl:players[id]||known[id]||{name:t('gone'),color:'#888'},here:!!players[id]}))
     .sort((a,b)=>b.n-a.n||a.pl.name.localeCompare(b.pl.name,'tr'));
   return {rows,tot};
 }
@@ -709,14 +736,14 @@ function renderLB(now){
 function renderKick(){
   const box=$('#kl');box.textContent='';
   const ids=Object.keys(players).filter(id=>id!==me.id);
-  if(!ids.length){const p=document.createElement('p');p.textContent='Lobide başka oyuncu yok.';box.appendChild(p);return}
+  if(!ids.length){const p=document.createElement('p');p.textContent=t('kick_none');box.appendChild(p);return}
   ids.forEach(id=>{
     const pl=players[id],d=document.createElement('div');d.className='lr';
     const dot=document.createElement('i');dot.style.background=pl.color;
     const nm=document.createElement('span');nm.className='nm';nm.textContent=pl.name;
-    const b=document.createElement('button');b.className='kb';b.textContent='At';
+    const b=document.createElement('button');b.className='kb';b.textContent=t('kick_btn');
     b.onclick=async()=>{
-      if(await ask({title:pl.name+' atılsın mı?',text:'Oyuncu lobiden çıkarılacak. Kodu bilen tekrar katılabilir.',ok:'At',cancel:'Vazgeç'})){kickPlayer(id);renderKick()}
+      if(await ask({title:t('kick_q',{name:pl.name}),text:t('kick_x'),ok:t('kick_btn'),cancel:t('cancel')})){kickPlayer(id);renderKick()}
     };
     d.append(dot,nm,b);box.appendChild(d);
   });
@@ -730,7 +757,7 @@ function checkWin(){
   if(order.length===1&&ready){
     fillRows($('#wr'),computeRows().rows);
     $('#wnew').style.display=isHost?'':'none';$('#wwait').style.display=isHost?'none':'';
-    const s=Math.round((Date.now()-t0)/1000);$('#wt').textContent=`${N} parça · ${Math.floor(s/60)} dk ${s%60} sn`;$('#win').classList.add('on');
+    const s=Math.round((Date.now()-t0)/1000);$('#wt').textContent=t('win_time',{n:N,m:Math.floor(s/60),s:s%60});$('#win').classList.add('on');
   }
 }
 
@@ -800,18 +827,18 @@ const EYEOFF='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 function renderCode(){
   const c=$('#hcode');
   c.innerHTML=(codeHidden?'•••••':code)+' '+(codeHidden?EYEOFF:EYE);
-  c.title=codeHidden?'Lobi kodunu göster':'Lobi kodunu gizle';
+  c.title=codeHidden?t('code_show'):t('code_hide');
   c.setAttribute('aria-label',c.title);
 }
 $('#hcode').onclick=()=>{codeHidden=!codeHidden;renderCode()};
 $('#inv').onclick=()=>{
   const b=$('#inv'),old=b.innerHTML;
   navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+'?oda='+code);
-  b.textContent='Kopyalandı';setTimeout(()=>{b.innerHTML=old},1500);
+  b.textContent=t('copied');setTimeout(()=>{b.innerHTML=old},1500);
 };
 $('#shuf').onclick=async()=>{
   if(!isHost||!ready)return;
-  if(!await ask({title:'Boştaki parçalar karıştırılsın mı?',text:'Yerine konmamış parçalar yeniden dağılacak. Yerine oturmuş parçalar olduğu yerde kalacak.',ok:'Karıştır',cancel:'Vazgeç'}))return;
+  if(!await ask({title:t('shuf_q'),text:t('shuf_x'),ok:t('shuf_ok'),cancel:t('cancel')}))return;
   if(!ready)return;
   const msg={t:'shuffle',seed:Math.floor(Math.random()*1e9)};
   send(msg);gameMsg(msg);
@@ -922,7 +949,7 @@ function draw(){
     ctx.fillStyle='#10161c';ctx.fillText(pl.name,sx+18,sy+30);
   }
   let big=0;for(const gid of order)big=Math.max(big,G[gid].m.length);
-  const t=`En büyük parça: ${big} / ${N>0?cols*rows:0}`;if($('#prog').textContent!==t)$('#prog').textContent=t;
+  const pt=t('prog',{big,total:N>0?cols*rows:0});if($('#prog').textContent!==pt)$('#prog').textContent=pt;
 }
 /* ---------- decoration and home extras ---------- */
 (function(){
@@ -951,15 +978,15 @@ function draw(){
   const fv=document.createElement('link');fv.rel='icon';fv.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 160 160"><path fill="#ffb92e" d="${pd(100,[-1,1,1,-1])}"/></svg>`);document.head.appendChild(fv);
   const tsvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 160 160"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd93d"/><stop offset="1" stop-color="#ff8b21"/></linearGradient></defs><path d="${pd(100,[-1,1,1,-1])}" fill="url(#g)" stroke="#7a3a00" stroke-opacity=".5" stroke-width="3"/></svg>`;
   document.documentElement.style.setProperty('--thumb',`url("data:image/svg+xml,${encodeURIComponent(tsvg)}")`);
-  const NM=['Pazılcı','Köşeci','Kenarcı','Yapbozcu','Tamamcı','Parçacı','Birleştirici','Çerçeveci'];
-  $('#dice').onclick=()=>{$('#name').value=NM[Math.floor(Math.random()*NM.length)]+Math.floor(Math.random()*90+10)};
+  const NM={tr:['Pazılcı','Köşeci','Kenarcı','Yapbozcu','Tamamcı','Parçacı','Birleştirici','Çerçeveci'],en:['Puzzler','Cornerman','Edgelord','Jigsawer','Finisher','Piecer','Joiner','Framer']};
+  $('#dice').onclick=()=>{$('#name').value=NM[lang][Math.floor(Math.random()*NM[lang].length)]+Math.floor(Math.random()*90+10)};
 })();
 
 requestAnimationFrame(draw);
 
 /* ---------- leave and auto resume ---------- */
 async function leaveLobby(){
-  const ok=await ask({title:'Lobiden ayrılmak istiyor musun?',text:isHost?'Lobi kapanacak ve oyun bitecek.':'Sonradan lobi koduyla tekrar katılabilirsin.',ok:'Ayrıl',cancel:'Vazgeç'});
+  const ok=await ask({title:t('leave_q'),text:isHost?t('leave_host'):t('leave_client'),ok:t('leave_ok'),cancel:t('cancel')});
   if(!ok)return;
   leaving=true;clearSess();try{conns.forEach(c=>c.close())}catch(e){}try{peer&&peer.destroy()}catch(e){}
   location.reload();
@@ -968,10 +995,15 @@ $('#leave').onclick=$('#leaveg').onclick=leaveLobby;
 (function(){
   const sess=getSess();if(!sess)return;
   if(qs&&qs.toUpperCase()!==sess.code){clearSess();return}
-  me.name=sess.name||'Oyuncu';$('#name').value=me.name;
-  if(sess.role==='host'){showReco('Lobi geri yükleniyor…');hostRoom(sess.code)}
-  else{joinTries=1;showReco('Lobiye yeniden bağlanılıyor…');joinRoom(sess.code,true)}
+  me.name=sess.name||t('player');$('#name').value=me.name;
+  if(sess.role==='host'){showReco(t('reco_host'));hostRoom(sess.code)}
+  else{joinTries=1;showReco(t('reco_client'));joinRoom(sess.code,true)}
 })();
+
+/* ---------- language switch wiring ---------- */
+document.querySelectorAll('#langsw button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('#langg').onclick=()=>setLang(lang==='tr'?'en':'tr');
+applyLang();
 </script>
 </body>
 </html>
